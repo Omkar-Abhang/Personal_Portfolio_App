@@ -13,6 +13,18 @@ export const colors = {
   success: '#34d399',
 };
 
+// Portfolio palette (see theme.css).
+export const palette = {
+  ink: '#101827',
+  ink2: '#17243A',
+  paper: '#F7F8FA',
+  white: '#FFFFFF',
+  blue: '#3978F6',
+  violet: '#7C6CF2',
+  cyan: '#39C5D8',
+  lineDark: '#24324A',
+};
+
 export const fonts = {
   sans: '"Inter Variable", "Inter", system-ui, sans-serif',
   mono: '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace',

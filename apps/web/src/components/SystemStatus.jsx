@@ -25,7 +25,8 @@ export default function SystemStatus() {
       {state.status === 'down' && `api unreachable (${state.error})`}
       {state.status === 'ok' && (
         <span>
-          api {state.data.status} · db {state.data.db} · {state.latency} ms · {state.data.version}
+          api {state.data.status} · db {state.data.db} · {state.latency} ms
+          {state.data.version && state.data.version !== 'dev' && ` · ${state.data.version}`}
         </span>
       )}
     </div>
