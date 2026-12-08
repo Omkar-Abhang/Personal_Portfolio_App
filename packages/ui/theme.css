@@ -1,0 +1,20 @@
+/*
+ * Shared Tailwind v4 theme. Import after "tailwindcss" in each app:
+ *   @import "tailwindcss";
+ *   @import "@portfolio/ui/theme.css";
+ * Keep in sync with tokens.js.
+ */
+@theme {
+  --color-bg: #0b0d12;
+  --color-surface: #141821;
+  --color-border: #232a36;
+  --color-text: #e6e9ef;
+  --color-muted: #8b93a4;
+  --color-accent: #4fd1c5;
+  --color-accent-2: #7c8cff;
+  --color-danger: #f87171;
+  --color-success: #34d399;
+
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}

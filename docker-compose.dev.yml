@@ -1,0 +1,16 @@
+# Dev override: hot-reloading API + Postgres exposed on localhost.
+#   npm run dev:stack          → db + api (http://localhost:8000/api/docs)
+#   npm run dev:web / dev:admin → Vite on :5173 / :5174, proxying /api to :8000
+services:
+  api:
+    environment:
+      ENVIRONMENT: development
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/api:/app
+
+  db:
+    ports:
+      - "5432:5432"

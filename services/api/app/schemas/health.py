@@ -1,0 +1,9 @@
+from typing import Literal
+
+from pydantic import BaseModel
+
+
+class Health(BaseModel):
+    status: Literal["ok", "degraded"]
+    db: Literal["ok", "down", "skipped"]
+    version: str

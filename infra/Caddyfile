@@ -1,0 +1,32 @@
+# Routes the whole stack. Caddy provisions HTTPS automatically for real domains.
+#   SITE_ADDRESS   e.g. example.com          (local: http://localhost)
+#   ADMIN_ADDRESS  e.g. admin.example.com    (local: http://admin.localhost)
+# Both hosts send /api/* to FastAPI, so the frontends never need CORS.
+(common) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+}
+
+{$SITE_ADDRESS:http://localhost} {
+	import common
+	handle {
+		reverse_proxy web:80
+	}
+}
+
+{$ADMIN_ADDRESS:http://admin.localhost} {
+	import common
+	header X-Frame-Options "DENY"
+	header X-Robots-Tag "noindex, nofollow"
+	handle {
+		reverse_proxy admin:80
+	}
+}
