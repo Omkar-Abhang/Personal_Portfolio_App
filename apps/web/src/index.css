@@ -3,19 +3,18 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 @import "@portfolio/ui/theme.css";
+@import "./styles/glass.css";
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Fixed navbar: keep anchor targets and keyboard focus from hiding under it (WCAG 2.4.11). */
-    scroll-padding-top: 4.5rem;
+    /* Fixed top bar and dock: keep anchor targets and keyboard focus from hiding under them (WCAG 2.4.11). */
+    scroll-padding-top: 88px;
+    scroll-padding-bottom: 96px;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
 
@@ -30,74 +29,8 @@
   }
 }
 
-@layer components {
-  /* Architecture Lab: packets glide along the track (container query units = track width). */
-  .lab-track {
-    container-type: inline-size;
-  }
-  .lab-packet {
-    position: absolute;
-    top: -3px;
-    left: 0;
-    width: 7px;
-    height: 7px;
-    border-radius: 9999px;
-    background: var(--color-cyan);
-    box-shadow: 0 0 12px var(--color-cyan);
-    animation: lab-packet 3.3s linear infinite;
-    opacity: 0;
-  }
-
-  .lab-pulse {
-    animation: lab-pulse 1.8s ease-out infinite;
-  }
-
-  .lab-panel-in {
-    animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-}
-
-@keyframes lab-packet {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  10%,
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(100cqw);
-    opacity: 0;
-  }
-}
-
-@keyframes lab-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(57, 197, 216, 0.55);
-  }
-  100% {
-    box-shadow: 0 0 0 12px rgba(57, 197, 216, 0);
-  }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .lab-packet,
-  .lab-pulse,
-  .lab-panel-in {
-    animation: none;
-  }
-  .lab-packet {
-    display: none;
   }
 }

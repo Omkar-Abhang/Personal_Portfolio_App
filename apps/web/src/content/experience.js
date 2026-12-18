@@ -1,6 +1,6 @@
-// Each number appears once on the page: the headline figures live in `results`
-// (from profile.impact), so the bullets describe how, not the same numbers again.
-// The first `visibleHighlights` bullets show by default; the rest sit behind "Show more".
+// Each number appears once on the page: the headline figures live in About (from
+// profile.impact), so the bullets describe how, not the same numbers again.
+// All highlights are shown; `visibleHighlights` and `showResults` are currently unused.
 
 export const experience = [
   {

@@ -1,128 +1,150 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { profile } from '../content/profile.js';
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../lib/gsap.js';
-import NetworkFallback from '../three/NetworkFallback.jsx';
-import { AwardIcon, GitHubIcon, LinkedInIcon, MailIcon } from './Icons.jsx';
-import ResumeActions from './ResumeActions.jsx';
+import { usePrefersReducedMotion } from '../lib/usePrefersReducedMotion.js';
 
-// three.js + R3F live in their own chunk and only load when 3D will actually run.
-const NetworkScene = lazy(() => import('../three/NetworkScene.jsx'));
+// An illustrative MQTT message (made-up device and counts), typed in once, then ticking.
+const TOPIC = 'site/42/footfall';
+const START_COUNT = 128;
+const FIELDS = [
+  ['device', '"sensor-7f3a"', 'js'],
+  ['count', START_COUNT, 'jn'],
+  ['direction', '"in"', 'js'],
+  ['status', '"ok"', 'js'],
+];
+const PLAIN = `{\n${FIELDS.map(([k, v]) => `  "${k}": ${v}`).join(',\n')}\n}`;
 
-function canRender3D() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  if (window.innerWidth < 768) return false; // phones/small tablets get the static network
-  try {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    ctx?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(ctx);
-  } catch {
-    return false;
-  }
+function LiveMessage() {
+  const reduce = usePrefersReducedMotion();
+  const [typed, setTyped] = useState(false);
+  const typingRef = useRef(null);
+  const countRef = useRef(null);
+
+  // Typing: plain text, two characters per step, into its own <pre> (not React-managed text).
+  useEffect(() => {
+    if (reduce || typed) return undefined;
+    const pre = typingRef.current;
+    let i = 0;
+    let timer = 0;
+    const type = () => {
+      i += 2;
+      pre.textContent = PLAIN.slice(0, i);
+      if (i < PLAIN.length) timer = window.setTimeout(type, 28);
+      else setTyped(true);
+    };
+    timer = window.setTimeout(type, 700);
+    return () => window.clearTimeout(timer);
+  }, [reduce, typed]);
+
+  // Then the count ticks up, flashing on each change.
+  useEffect(() => {
+    if (reduce || !typed) return undefined;
+    let count = START_COUNT;
+    const id = window.setInterval(() => {
+      const c = countRef.current;
+      if (!c) return;
+      count += 1 + Math.floor(Math.random() * 3);
+      c.textContent = String(count);
+      c.classList.remove('flash');
+      void c.offsetWidth; // restart the flash animation
+      c.classList.add('flash');
+    }, 2400);
+    return () => window.clearInterval(id);
+  }, [reduce, typed]);
+
+  return (
+    <figure className="msg glass spot rv" aria-label="Illustrative MQTT message">
+      <div className="bar">
+        <b>
+          <i />
+          {TOPIC}
+        </b>
+        <span>Illustrative message</span>
+      </div>
+      {/* Distinct keys: the typing <pre> holds DOM-written text, so it must not be reused. */}
+      {reduce || typed ? (
+        <pre key="final">
+          {'{\n'}
+          {FIELDS.map(([k, v, cls], n) => (
+            <span key={k}>
+              {'  '}
+              <span className="jk">&quot;{k}&quot;</span>:{' '}
+              <span className={cls} ref={k === 'count' ? countRef : undefined}>
+                {v}
+              </span>
+              {n < FIELDS.length - 1 ? ',\n' : '\n'}
+            </span>
+          ))}
+          {'}'}
+        </pre>
+      ) : (
+        <pre key="typing" ref={typingRef} />
+      )}
+    </figure>
+  );
 }
 
 export default function HeroSection() {
-  const root = useRef(null);
-  const scrollProgress = useRef(0); // read every frame by the 3D scene
-  const [use3D] = useState(canRender3D);
-  const { links, headlineLines, highlight } = profile;
-
-  useGSAP(
-    () => {
-      ScrollTrigger.create({
-        trigger: root.current,
-        start: 'top top',
-        end: 'bottom top',
-        onUpdate: (self) => {
-          scrollProgress.current = self.progress;
-        },
-      });
-
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap.from('[data-hero-line]', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.12 });
-        gsap.from('[data-hero-fade]', { opacity: 0, y: 18, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.35 });
-        // Scrollytelling: the copy drifts up and dims while the network pulls back.
-        gsap.to('[data-hero-content]', {
-          yPercent: -14,
-          opacity: 0.1,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-        });
-      });
-    },
-    { scope: root },
-  );
+  const { headline, intro, highlight, portrait, glance, location, name } = profile;
+  const now = glance.find((g) => g.label === 'Now')?.value;
+  const words = headline.split(' ');
 
   return (
-    <section id="top" ref={root} aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-ink text-paper">
-      <div aria-hidden="true" className="absolute inset-0 -z-20 opacity-40 md:left-[38%] md:opacity-100">
-        {use3D ? (
-          <Suspense fallback={<NetworkFallback />}>
-            <NetworkScene progress={scrollProgress} />
-          </Suspense>
-        ) : (
-          <NetworkFallback />
-        )}
-      </div>
-      {/* Keeps the headline readable over the network. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-ink from-30% via-ink/75 via-50% to-ink/0" />
-
-      <div data-hero-content className="mx-auto flex min-h-svh max-w-7xl flex-col justify-center px-6 pt-28 pb-20">
-        {highlight && (
-          <a
-            data-hero-fade
-            href={highlight.href}
-            className="mb-8 inline-flex w-fit items-center gap-2 rounded-full border border-line-dark bg-ink-2/80 px-4 py-2 text-sm text-paper/90 transition-colors hover:border-cyan hover:text-paper"
-          >
-            <AwardIcon width={16} height={16} className="text-cyan" />
-            {highlight.text}
-          </a>
-        )}
-        <p data-hero-fade className="max-w-xl text-lg text-paper/85 sm:text-xl">
-          {profile.greeting}
-        </p>
-        <h1
-          id="hero-title"
-          aria-label={headlineLines.join(' ')}
-          className="mt-6 max-w-4xl font-display text-[2.75rem] leading-[1.02] font-semibold tracking-tight sm:text-7xl lg:text-[5.5rem]"
-        >
-          {headlineLines.map((line, i) => (
-            <span key={line} aria-hidden="true" className="block overflow-hidden pb-1">
-              <span data-hero-line className="block">
-                {line}
-                {i < headlineLines.length - 1 && ' '}
+    <section className="hero" id="home" aria-labelledby="hero-title">
+      <div className="wrap">
+        <div>
+          <span className="kicker glass rv">
+            <i />
+            Backend &amp; full-stack software engineer · {location}
+          </span>
+          <h1 id="hero-title" aria-label={headline}>
+            {words.map((w, i) => (
+              <span key={`${w}-${i}`}>
+                <span className="w" aria-hidden="true" style={{ '--i': i }}>
+                  {w}
+                </span>
+                {i < words.length - 1 && ' '}
               </span>
-            </span>
-          ))}
-        </h1>
-        <p data-hero-fade className="mt-7 max-w-xl text-lg leading-relaxed text-slate-dark sm:text-xl">
-          {profile.intro}
-        </p>
-
-        <div data-hero-fade className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-4">
-          <a
-            href="#projects"
-            className="rounded-lg bg-blue-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue"
-          >
-            Explore work
-          </a>
-          <ResumeActions />
+            ))}
+          </h1>
+          <p className="lead rv">{intro}</p>
+          <div className="ctas rv">
+            <a className="btn primary" href="#work">
+              See the work
+            </a>
+            <a className="btn ghost" href="#contact">
+              Get in touch
+            </a>
+          </div>
+          {highlight && (
+            <a className="awardpill glass rv" href={highlight.href}>
+              <b>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <circle cx="12" cy="9" r="5" />
+                  <path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5" />
+                </svg>
+              </b>
+              {highlight.text}
+            </a>
+          )}
         </div>
-
-        <div data-hero-fade className="mt-6 flex items-center gap-1">
-          <a href={links.github} target="_blank" rel="noreferrer" className="rounded-md p-2.5 text-slate-dark transition-colors hover:text-paper" aria-label="GitHub (opens in a new tab)">
-            <GitHubIcon />
-          </a>
-          <a href={links.linkedin} target="_blank" rel="noreferrer" className="rounded-md p-2.5 text-slate-dark transition-colors hover:text-paper" aria-label="LinkedIn (opens in a new tab)">
-            <LinkedInIcon />
-          </a>
-          <a href={`mailto:${links.email}`} className="rounded-md p-2.5 text-slate-dark transition-colors hover:text-paper" aria-label={`Email ${links.email}`}>
-            <MailIcon />
-          </a>
+        <div className="stack">
+          <div className="pcard glass spot rv">
+            <img src={portrait.src} width={portrait.width} height={portrait.height} alt={portrait.alt} fetchPriority="high" />
+            <div className="who">
+              <strong>{name}</strong>
+              <span>{now}</span>
+            </div>
+          </div>
+          <div className="chip glass rv" role="img" aria-label="MQTT to RabbitMQ to FastAPI">
+            <span>MQTT</span>
+            <em aria-hidden="true">↓</em>
+            <span>RabbitMQ</span>
+            <em aria-hidden="true">↓</em>
+            <span>FastAPI</span>
+          </div>
+          <LiveMessage />
         </div>
       </div>
-
     </section>
   );
 }

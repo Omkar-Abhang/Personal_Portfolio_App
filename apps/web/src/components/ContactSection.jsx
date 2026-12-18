@@ -1,81 +1,73 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { profile } from '../content/profile.js';
-import { ArrowIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from './Icons.jsx';
-import Section from './Section.jsx';
+import { DownloadIcon } from './Icons.jsx';
 
 // Roadmap step 6 adds a contact form backed by FastAPI (POST /api/contact).
-function CopyEmail({ email }) {
-  const [copied, setCopied] = useState(false);
+// Copies the address; if the clipboard is blocked, says so and how to copy it by hand.
+function CopyEmail({ email, onResult }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      onResult('Email address copied.');
     } catch {
-      window.location.href = `mailto:${email}`;
+      onResult('Copy was blocked here: select the address above to copy it.');
     }
   };
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="rounded-lg border border-line px-4 py-3 font-mono text-sm text-slate transition-colors hover:border-blue-ink hover:text-blue-ink"
-    >
-      <span aria-live="polite">{copied ? 'Copied ✓' : 'Copy email'}</span>
+    <button type="button" className="btn primary" onClick={copy}>
+      Copy email
     </button>
-  );
-}
-
-function LinkRow({ href, Icon, label, detail, ...rest }) {
-  return (
-    <a
-      href={href}
-      className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white p-5 transition-colors hover:border-blue-ink"
-      {...rest}
-    >
-      <span className="flex items-center gap-4">
-        <span className="grid size-10 place-items-center rounded-lg bg-paper text-ink ring-1 ring-line">
-          <Icon />
-        </span>
-        <span>
-          <span className="block font-medium text-ink">{label}</span>
-          <span className="block font-mono text-xs text-slate">{detail}</span>
-        </span>
-      </span>
-      <ArrowIcon className="text-slate transition-colors group-hover:text-blue-ink" />
-    </a>
   );
 }
 
 export default function ContactSection() {
   const { links, resume } = profile;
-  return (
-    <Section id="contact" title="Have a system that needs to be reliable? Let's talk." tone="paper">
-      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <div>
-          <p className="max-w-xl text-lg leading-relaxed text-slate">
-            Whether it's a role, a project or a question about APIs, data pipelines or IoT, email is the fastest way to
-            reach me.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${links.email}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue"
-            >
-              <MailIcon /> {links.email}
-            </a>
-            <CopyEmail email={links.email} />
-          </div>
-          <p className="mt-6 text-sm text-slate">Based in {profile.location}</p>
-        </div>
+  const [status, setStatus] = useState('');
+  const timer = useRef(0);
 
-        <div className="grid gap-3">
-          <LinkRow href={links.github} Icon={GitHubIcon} label="GitHub" detail="github.com/Omkar-Abhang" target="_blank" rel="noreferrer" />
-          <LinkRow href={links.linkedin} Icon={LinkedInIcon} label="LinkedIn" detail="linkedin.com/in/omkar-abhang" target="_blank" rel="noreferrer" />
-          <LinkRow href={resume.primary.href} Icon={DownloadIcon} label={resume.primary.label} detail="PDF" download />
-          <LinkRow href={resume.secondary.href} Icon={DownloadIcon} label={resume.secondary.label} detail="PDF" download />
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const onResult = (message) => {
+    setStatus(message);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus(''), 4000);
+  };
+
+  return (
+    <section id="contact" className="dz" aria-labelledby="contact-title">
+      <div className="wrap">
+        <div className="glass spot contact rv">
+          <span className="kicker glass">
+            <i />
+            Get in touch
+          </span>
+          <h2 id="contact-title">Let&apos;s talk about your next system.</h2>
+          <p className="mail">{links.email}</p>
+          <div className="ctas">
+            <CopyEmail email={links.email} onResult={onResult} />
+            <a className="btn ghost" href={`mailto:${links.email}`}>
+              Open mail app
+            </a>
+            <a className="btn ghost" href={links.github} target="_blank" rel="noreferrer">
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a className="btn ghost" href={links.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <div className="ctas">
+            {[resume.primary, resume.secondary].map((r) => (
+              <a key={r.href} className="btn ghost" href={r.href} download>
+                <DownloadIcon /> {r.label}
+                <span className="sr-only"> (PDF)</span>
+              </a>
+            ))}
+          </div>
+          <p className="copied" aria-live="polite">
+            {status}
+          </p>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

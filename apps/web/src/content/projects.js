@@ -31,7 +31,7 @@ export const projectGroups = [
         architecture: ['OEM devices', 'MQTT', 'RabbitMQ', 'Python workers', 'PostgreSQL + InfluxDB', 'FastAPI', 'Dashboards'],
         stack: ['Python', 'FastAPI', 'MQTT', 'RabbitMQ', 'PostgreSQL', 'InfluxDB', 'Docker'],
         outcomes: ['Millions of footfall records ingested from multiple device vendors'],
-        // Featured: spans the full row and carries the award badge.
+        // The award adds the badge and the featured ring; all project cards are the same size.
         featured: true,
         award: 'Best In-house Product Development Award, 2025–26',
       },

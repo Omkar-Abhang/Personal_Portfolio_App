@@ -6,7 +6,7 @@ export const profile = {
   roles: ['Software Engineer', 'Backend Engineer', 'Full Stack Developer'],
   location: 'Pune, India',
   // Hero line under the CTAs, linking to the award photo (verified by the plaque and event screen).
-  highlight: { text: 'Ginti.ai won the Best In-house Product Development Award, 2025–26', href: '#education' },
+  highlight: { text: 'Ginti.ai won the Best In-house Product Development Award, 2025–26', href: '#recognition' },
   // Hero greeting: names the person and role before the headline.
   greeting: "I'm Omkar Abhang, a backend and full-stack software engineer in Pune.",
   headline: 'I build the systems behind the insights.',
@@ -25,7 +25,7 @@ export const profile = {
     { label: 'Based in', value: 'Pune, India' },
     { label: 'Now', value: 'SDE, Full Stack @ IESG Labs' },
     { label: 'Focus', value: 'APIs, data pipelines, IoT' },
-    { label: 'Education', value: 'MCA, CGPA 9.23' },
+    { label: 'Education', value: 'MCA' },
   ],
   links: {
     email: 'omkarabhang36@gmail.com',
@@ -38,7 +38,7 @@ export const profile = {
   },
 };
 
-// Verified headline results, shown once: as the Results row of the IESG Labs role (Experience).
+// Verified headline results, shown once: as the results row in About.
 export const impact = [
   {
     value: 50,
