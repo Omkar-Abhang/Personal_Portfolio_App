@@ -1,4 +1,5 @@
 import { profile } from '../content/profile.js';
+import ThemeToggle from './ThemeToggle.jsx';
 
 const NAV_LINKS = [
   { id: 'work', label: 'Work' },
@@ -21,6 +22,7 @@ export default function Navbar() {
             {l.label}
           </a>
         ))}
+        <ThemeToggle />
         <a className="btn primary" href="#contact">
           Get in touch
         </a>

@@ -1,30 +1,81 @@
 /*
  * Glass design system, ported from the approved prototype.
- * Palette follows prefers-color-scheme through light-dark(); the .dz bands (lab, contact,
- * footer) stay dark in both themes. Class names are plain CSS on purpose: avoid names that
+ * Light and dark glass: follows the system theme, and the top-bar toggle can override it.
+ * The .dz bands (lab, contact, footer) stay dark in both themes. Class names are plain CSS on purpose: avoid names that
  * collide with Tailwind utilities (e.g. "ring"), which would win from the utilities layer.
  */
 
 @layer base {
+  /* Plain values on purpose: the build (Lightning CSS) lowers light-dark() inside custom
+     properties to values fixed at :root, which would stop .dz and the toggle working.
+     Light is the default; dark follows the system unless the visitor picked a theme
+     (data-theme on <html>, set by the toggle and restored by the inline script in index.html).
+     The .dz bands (lab, contact, footer) are dark in both themes. */
   :root {
-    color-scheme: light dark;
-    --bg: light-dark(#eaf0f8, #05080f);
-    --ink: light-dark(#101827, #eef2fb);
-    --dim: light-dark(#475266, #a7b1c6);
-    --glass: light-dark(rgba(255, 255, 255, 0.58), rgba(16, 22, 40, 0.58));
-    --glass2: light-dark(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.05));
-    --edge: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.13));
-    --hi: light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.09));
-    --shadow: light-dark(rgba(36, 58, 104, 0.22), rgba(0, 0, 0, 0.55));
-    --line: light-dark(rgba(16, 24, 39, 0.1), rgba(255, 255, 255, 0.1));
-    --blue: light-dark(#2a5bd7, #7ea4ff);
-    --btn: light-dark(#2a5bd7, #3a6ee8);
+    color-scheme: light;
+    --bg: #eaf0f8;
+    --ink: #101827;
+    --dim: #475266;
+    --glass: rgba(255, 255, 255, 0.58);
+    --glass2: rgba(255, 255, 255, 0.4);
+    --edge: rgba(255, 255, 255, 0.85);
+    --hi: rgba(255, 255, 255, 0.95);
+    --shadow: rgba(36, 58, 104, 0.22);
+    --line: rgba(16, 24, 39, 0.1);
+    --blue: #2a5bd7;
+    --btn: #2a5bd7;
+    --orb1: rgba(57, 120, 246, 0.5);
+    --orb2: rgba(57, 197, 216, 0.45);
+    --orb3: rgba(124, 108, 242, 0.3);
+    --spot: rgba(255, 255, 255, 0.38);
+    --jstr: #0f8a6c;
+    --jnum: #b2470f;
     --cyan: #39c5d8;
     --violet: #7c6cf2;
-    --orb1: light-dark(rgba(57, 120, 246, 0.5), rgba(57, 120, 246, 0.55));
-    --orb2: light-dark(rgba(57, 197, 216, 0.45), rgba(57, 197, 216, 0.35));
-    --orb3: light-dark(rgba(124, 108, 242, 0.3), rgba(124, 108, 242, 0.4));
     --r: 22px;
+  }
+  :root[data-theme='dark'],
+  .dz {
+    color-scheme: dark;
+    --bg: #05080f;
+    --ink: #eef2fb;
+    --dim: #a7b1c6;
+    --glass: rgba(16, 22, 40, 0.58);
+    --glass2: rgba(255, 255, 255, 0.05);
+    --edge: rgba(255, 255, 255, 0.13);
+    --hi: rgba(255, 255, 255, 0.09);
+    --shadow: rgba(0, 0, 0, 0.55);
+    --line: rgba(255, 255, 255, 0.1);
+    --blue: #7ea4ff;
+    --btn: #3a6ee8;
+    --orb1: rgba(57, 120, 246, 0.55);
+    --orb2: rgba(57, 197, 216, 0.35);
+    --orb3: rgba(124, 108, 242, 0.4);
+    --spot: rgba(126, 164, 255, 0.18);
+    --jstr: #5fe0b8;
+    --jnum: #ffb072;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --bg: #05080f;
+      --ink: #eef2fb;
+      --dim: #a7b1c6;
+      --glass: rgba(16, 22, 40, 0.58);
+      --glass2: rgba(255, 255, 255, 0.05);
+      --edge: rgba(255, 255, 255, 0.13);
+      --hi: rgba(255, 255, 255, 0.09);
+      --shadow: rgba(0, 0, 0, 0.55);
+      --line: rgba(255, 255, 255, 0.1);
+      --blue: #7ea4ff;
+      --btn: #3a6ee8;
+      --orb1: rgba(57, 120, 246, 0.55);
+      --orb2: rgba(57, 197, 216, 0.35);
+      --orb3: rgba(124, 108, 242, 0.4);
+      --spot: rgba(126, 164, 255, 0.18);
+      --jstr: #5fe0b8;
+      --jnum: #ffb072;
+    }
   }
   * {
     min-width: 0;
@@ -67,9 +118,8 @@
   /* glass */
   .glass{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--edge);border-radius:var(--r);box-shadow:inset 0 1px 0 var(--hi),0 24px 60px -28px var(--shadow)}
   .spot{isolation:isolate}
-  .spot::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.38),transparent 45%);opacity:0;transition:opacity .3s}
+  .spot::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--spot),transparent 45%);opacity:0;transition:opacity .3s}
   .spot:hover::after{opacity:1}
-  @media (prefers-color-scheme:dark){.spot::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(126,164,255,.18),transparent 45%)}}
 
   .wrap{width:min(1200px,100% - 32px);margin-inline:auto}
   .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--dim)}
@@ -92,6 +142,9 @@
   .top nav a:not(.btn){font-size:14px;font-weight:500;text-decoration:none;padding:11px 14px;border-radius:999px;color:var(--dim)}
   .top nav a:not(.btn):hover{color:var(--ink);background:var(--glass2)}
   .top .btn{min-height:44px;padding:0 18px;font-size:14px}
+  .theme{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);cursor:pointer;transition:background .2s,transform .2s}
+  .theme:hover{background:var(--glass);transform:rotate(-12deg)}
+  .theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
   /* hero */
   .hero{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:120px 0 120px}
@@ -113,7 +166,7 @@
   .msg .bar b{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
   .msg .bar b i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
   .msg pre{margin:0;font:inherit;white-space:pre-wrap;min-height:9.5em}
-  .msg .jk{color:var(--blue)}.msg .js{color:light-dark(#0f8a6c,#5fe0b8)}.msg .jn{color:light-dark(#b2470f,#ffb072)}
+  .msg .jk{color:var(--blue)}.msg .js{color:var(--jstr)}.msg .jn{color:var(--jnum)}
   .msg .flash{border-radius:4px;animation:flash .9s}
   .chip{grid-column:1;grid-row:1;justify-self:end;margin-top:56px;padding:12px 14px;border-radius:18px;font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px;align-items:center;animation:float 9s ease-in-out -5s infinite}
   .chip em{font-style:normal;color:var(--blue)}
@@ -157,9 +210,6 @@
   /* dark bands: the lab, contact and footer stay dark in both themes */
   .dz{color-scheme:dark;position:relative;color:var(--ink);background:radial-gradient(ellipse 60% 45% at 12% 0%,rgba(57,120,246,.3),transparent 70%),radial-gradient(ellipse 50% 40% at 92% 100%,rgba(57,197,216,.2),transparent 70%),linear-gradient(#05080f,#08101f 50%,#05080f)}
   .dz::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-  /* The build (Lightning CSS) lowers light-dark() in custom properties to values resolved once
-     at :root, so color-scheme:dark alone cannot flip them here. Restate the dark palette. */
-  .dz{--bg:#05080f;--ink:#eef2fb;--dim:#a7b1c6;--glass:rgba(16,22,40,.58);--glass2:rgba(255,255,255,.05);--edge:rgba(255,255,255,.13);--hi:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.55);--line:rgba(255,255,255,.1);--blue:#7ea4ff;--btn:#3a6ee8}
   .dz>.wrap{position:relative}
   footer.dz{background:#05080f}
   section.dz{border-radius:clamp(24px,3vw,44px);margin:24px clamp(8px,1.5vw,20px);box-shadow:0 40px 80px -40px rgba(5,8,15,.6),inset 0 1px 0 rgba(255,255,255,.08)}

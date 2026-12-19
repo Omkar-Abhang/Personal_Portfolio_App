@@ -20,6 +20,13 @@
         "sameAs": ["https://github.com/Omkar-Abhang", "https://www.linkedin.com/in/omkar-abhang"]
       }
     </script>
+    <script>
+      // Restore a saved light/dark choice before first paint (see ThemeToggle.jsx).
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>Omkar Abhang · Backend & Data Engineer</title>
   </head>
   <body class="antialiased">
