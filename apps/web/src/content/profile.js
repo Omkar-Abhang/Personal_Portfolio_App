@@ -1,10 +1,16 @@
-// Personal details and positioning. Every fact here comes from the résumés;
+// Personal details and positioning. Every fact here comes from the resumes;
 // docs/ROADMAP.md rule: never invent metrics or show client names/infrastructure.
+
+// Job title used everywhere: hero, top bar, <title>, link previews and JSON-LD (index.html).
+const title = 'Software Engineer (Backend)';
 
 export const profile = {
   name: 'Omkar Abhang',
-  roles: ['Software Engineer', 'Backend Engineer', 'Full Stack Developer'],
+  title,
+  roles: [title, 'Backend Engineer', 'Full Stack Developer'],
   location: 'Pune, India',
+  // Owner-provided wording; shown as the hero pill.
+  availability: 'Open to opportunities for backend, full-stack and software roles',
   // Hero line under the CTAs, linking to the award photo (verified by the plaque and event screen).
   highlight: { text: 'Ginti.ai won the Best In-house Product Development Award, 2025–26', href: '#recognition' },
   // Hero greeting: names the person and role before the headline.
@@ -12,15 +18,18 @@ export const profile = {
   headline: 'I build the systems behind the insights.',
   // Same headline split into lines for the hero reveal.
   headlineLines: ['I build the systems', 'behind the insights.'],
+  // The experience figure appears only here (not repeated in About).
   intro:
-    'Building scalable backend systems, distributed data pipelines, IoT integrations and reliable applications using Python, FastAPI and cloud technologies.',
+    '1.5+ years building production REST APIs, microservices and event-driven data pipelines with Python/FastAPI and Java/Spring Boot.',
+  // Phrases of `intro` the hero sets in bold, so the stack reads at a glance.
+  introEmphasis: ['1.5+ years', 'Python/FastAPI', 'Java/Spring Boot'],
   about: [
-    'I am a backend and data engineer with 1.5+ years of production experience. I design REST APIs and microservices in Python/FastAPI and Java/Spring Boot, and the event-driven pipelines that feed them: MQTT and RabbitMQ ingestion, time-series storage, and the SQL tuning that keeps analytics fast across millions of records.',
+    'I am a backend and data engineer. I design REST APIs and microservices, and the event-driven pipelines that feed them: MQTT and RabbitMQ ingestion, time-series storage, and the SQL tuning that keeps analytics fast across millions of records.',
     'Today I work on an enterprise analytics platform for retail organisations, building its APIs, data pipelines, report scheduling and deployment tooling. I care about secure APIs (JWT, OAuth2), clear service boundaries and calm, repeatable releases with Docker and CI/CD.',
     'Frontend is part of the toolkit too: I started out as a React developer and still build React interfaces when a project needs them.',
   ],
   // Professional headshot supplied by Omkar (2026-12-08). A higher-resolution original would be sharper on retina screens.
-  portrait: { src: '/images/omkar-portrait.webp', width: 440, height: 550, alt: 'Omkar Abhang, smiling, in a white shirt' },
+  portrait: { src: '/images/omkar-portrait.webp', width: 880, height: 1100, alt: 'Omkar Abhang, smiling, in a dark suit and white shirt' },
   glance: [
     { label: 'Based in', value: 'Pune, India' },
     { label: 'Now', value: 'SDE, Full Stack @ IESG Labs' },
@@ -33,8 +42,8 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/omkar-abhang',
   },
   resume: {
-    primary: { label: 'Résumé (Python / backend)', href: '/resume/omkar-abhang-python.pdf' },
-    secondary: { label: 'Résumé (Java / Spring Boot)', href: '/resume/omkar-abhang-java.pdf' },
+    primary: { label: 'Resume (Python / backend)', href: '/resume/omkar-abhang-python.pdf' },
+    secondary: { label: 'Resume (Java / Spring Boot)', href: '/resume/omkar-abhang-java.pdf' },
   },
 };
 

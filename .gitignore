@@ -27,3 +27,10 @@ uploads/
 .vscode/*
 !.vscode/extensions.json
 backups/
+
+# large local-only assets (raw camera photo, not used by the site)
+/apps/AVP_4037.JPG
+
+# Claude skills are installed globally, not vendored in the repo
+.claude/skills/
+skills-lock.json

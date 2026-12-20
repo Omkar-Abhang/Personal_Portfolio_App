@@ -1,5 +1,5 @@
 // Each project: problem, contribution, architecture (as a flow), stack, outcomes.
-// `outcomes` lists only verified results from the résumés; leave it empty rather than guess.
+// `outcomes` lists only verified results from the resumes; leave it empty rather than guess.
 // Optional: `url` (live site), `repo` (source code), `image` (screenshot), `featured`, `award`. Without an image, the card draws
 // its architecture flow as a diagram instead.
 //

@@ -5,4 +5,5 @@ class Base(DeclarativeBase):
     """Base class for all ORM models. Import models here so Alembic autogenerate sees them."""
 
 
-# Phase 1: from app.models.content import ...  # noqa: F401
+# Imported after Base is defined (the model modules import it from here).
+from app.models.job_lead import JobLead  # noqa: E402, F401

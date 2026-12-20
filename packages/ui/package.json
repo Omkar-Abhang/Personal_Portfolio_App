@@ -4,11 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./theme.css": "./theme.css",
-    "./tokens": "./tokens.js"
+    "./theme.css": "./theme.css"
   },
   "files": [
-    "theme.css",
-    "tokens.js"
+    "theme.css"
   ]
 }

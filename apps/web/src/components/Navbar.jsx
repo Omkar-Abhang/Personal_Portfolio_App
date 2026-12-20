@@ -1,4 +1,5 @@
 import { profile } from '../content/profile.js';
+import { DownloadIcon } from './Icons.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 const NAV_LINKS = [
@@ -8,13 +9,13 @@ const NAV_LINKS = [
 ];
 
 // Glass top bar. Section-by-section navigation lives in the dock; below 900px only the
-// brand and the contact button remain here.
+// brand, the resume link (hidden on narrow phones), the theme toggle and the contact button remain here.
 export default function Navbar() {
   return (
     <header className="top glass">
       <a className="brand" href="#home">
         {profile.name}
-        <span>{profile.roles[1]}</span>
+        <span>{profile.title}</span>
       </a>
       <nav aria-label="Primary">
         {NAV_LINKS.map((l) => (
@@ -22,6 +23,10 @@ export default function Navbar() {
             {l.label}
           </a>
         ))}
+        <a className="cvlink" href={profile.resume.primary.href} download>
+          <DownloadIcon />
+          Resume<span className="sr-only"> (PDF)</span>
+        </a>
         <ThemeToggle />
         <a className="btn primary" href="#contact">
           Get in touch

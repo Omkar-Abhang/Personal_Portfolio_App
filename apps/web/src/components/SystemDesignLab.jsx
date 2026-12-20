@@ -16,12 +16,27 @@ const BODIES = {
   pay: PaymentsStudy,
 };
 
+// Deep links: #lab-<panel id> opens that tab (an unknown id opens the first one).
+const HASH_PREFIX = '#lab-';
+const panelFromHash = () => {
+  const { hash } = window.location;
+  if (!hash.startsWith(HASH_PREFIX)) return null;
+  let id;
+  try {
+    id = decodeURIComponent(hash.slice(HASH_PREFIX.length));
+  } catch {
+    // A malformed escape (e.g. #lab-%E0) throws URIError during render; treat it as unknown.
+    return labPanels[0].id;
+  }
+  return labPanels.some((p) => p.id === id) ? id : labPanels[0].id;
+};
+
 // System Design Lab: five tabs (WAI-ARIA tabs with roving tabindex). All panels stay mounted
 // so each keeps its state; one animation loop ticks only the visible panel while on screen.
 export default function SystemDesignLab() {
   const reduce = usePrefersReducedMotion();
   const [loop] = useState(createLabLoop);
-  const [active, setActive] = useState(labPanels[0].id);
+  const [active, setActive] = useState(() => panelFromHash() ?? labPanels[0].id);
   const sectionRef = useRef(null);
   const tablistRef = useRef(null);
   const pillRef = useRef(null);
@@ -66,12 +81,37 @@ export default function SystemDesignLab() {
     if (focus) b.focus();
   };
 
+  // Picking a tab makes the URL shareable without adding history entries or scrolling.
+  const choose = (id, focus) => {
+    select(id, focus);
+    window.history.replaceState(window.history.state, '', `${HASH_PREFIX}${id}`);
+  };
+
+  // A #lab-<id> link, on load or later, opens that tab and brings the lab into view.
+  // Latest-ref pattern: the listener is added once but always calls the current `select`.
+  const selectRef = useRef(select);
+  useLayoutEffect(() => {
+    selectRef.current = select;
+  });
+  useEffect(() => {
+    const open = () => {
+      const id = panelFromHash();
+      if (!id) return;
+      selectRef.current(id);
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }));
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []);
+
   const onKeyDown = (e) => {
     const i = labPanels.findIndex((p) => p.id === active);
     const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: labPanels.length - 1 }[e.key];
     if (to === undefined) return;
     e.preventDefault();
-    select(labPanels[(to + labPanels.length) % labPanels.length].id, true);
+    choose(labPanels[(to + labPanels.length) % labPanels.length].id, true);
   };
 
   return (
@@ -103,7 +143,7 @@ export default function SystemDesignLab() {
               aria-controls={`p-${p.id}`}
               aria-selected={p.id === active}
               tabIndex={p.id === active ? 0 : -1}
-              onClick={() => select(p.id)}
+              onClick={() => choose(p.id)}
             >
               {p.tab}
             </button>

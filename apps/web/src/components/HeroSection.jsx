@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { profile } from '../content/profile.js';
+import { DownloadIcon } from './Icons.jsx';
 import { usePrefersReducedMotion } from '../lib/usePrefersReducedMotion.js';
 
 // An illustrative MQTT message (made-up device and counts), typed in once, then ticking.
@@ -83,8 +84,17 @@ function LiveMessage() {
   );
 }
 
+// Sets the given phrases of `text` in bold, so the stack and experience read at a glance.
+function Emphasis({ text, phrases = [] }) {
+  if (!phrases.length) return text;
+  const escaped = phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return text
+    .split(new RegExp(`(${escaped.join('|')})`))
+    .map((part, i) => (phrases.includes(part) ? <strong key={i}>{part}</strong> : part));
+}
+
 export default function HeroSection() {
-  const { headline, intro, highlight, portrait, glance, location, name } = profile;
+  const { headline, intro, introEmphasis, availability, highlight, portrait, glance, location, name, title, resume } = profile;
   const now = glance.find((g) => g.label === 'Now')?.value;
   const words = headline.split(' ');
 
@@ -94,7 +104,7 @@ export default function HeroSection() {
         <div>
           <span className="kicker glass rv">
             <i />
-            Backend &amp; full-stack software engineer · {location}
+            {title} · {location}
           </span>
           <h1 id="hero-title" aria-label={headline}>
             {words.map((w, i) => (
@@ -106,13 +116,26 @@ export default function HeroSection() {
               </span>
             ))}
           </h1>
-          <p className="lead rv">{intro}</p>
+          <p className="lead rv">
+            <Emphasis text={intro} phrases={introEmphasis} />
+          </p>
+          {availability && (
+            <p className="avail rv">
+              <i aria-hidden="true" />
+              {availability}
+            </p>
+          )}
           <div className="ctas rv">
-            <a className="btn primary" href="#work">
+            <a className="btn primary" href={resume.primary.href} download>
+              <DownloadIcon />
+              Download resume<span className="sr-only"> (PDF, Python and backend)</span>
+            </a>
+            <a className="btn ghost" href="#work">
               See the work
             </a>
-            <a className="btn ghost" href="#contact">
-              Get in touch
+            <a className="cvalt" href={resume.secondary.href} download>
+              <DownloadIcon />
+              Java resume<span className="sr-only"> (PDF, Java and Spring Boot)</span>
             </a>
           </div>
           {highlight && (

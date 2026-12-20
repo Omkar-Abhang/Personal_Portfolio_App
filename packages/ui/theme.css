@@ -2,7 +2,6 @@
  * Shared Tailwind v4 theme. Import after "tailwindcss" in each app:
  *   @import "tailwindcss";
  *   @import "@portfolio/ui/theme.css";
- * Keep in sync with tokens.js.
  */
 @theme {
   --color-bg: #0b0d12;

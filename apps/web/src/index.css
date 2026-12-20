@@ -4,6 +4,7 @@
 @import "tailwindcss";
 @import "@portfolio/ui/theme.css";
 @import "./styles/glass.css";
+@import "./styles/assistant.css";
 
 @layer base {
   html {

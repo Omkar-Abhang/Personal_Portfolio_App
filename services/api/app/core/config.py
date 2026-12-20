@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -23,6 +23,25 @@ class Settings(BaseSettings):
 
     # Injected at image build time by CI; shown in /api/health and the site's status chip.
     git_sha: str = "dev"
+
+    # Recruiter assistant. Without a key the assistant reports itself disabled instead of failing.
+    anthropic_api_key: SecretStr | None = None
+    assistant_model: str = "claude-opus-5-5"
+    # Abuse limits per client IP, plus global daily caps on Claude calls (to bound spend) and on
+    # stored leads. All are in-memory and per uvicorn process: with N workers each limit is
+    # effectively N times higher (docker-compose.yml runs one worker for this reason).
+    assistant_chat_limit: int = 20
+    assistant_chat_window_seconds: int = 600
+    assistant_jobs_limit: int = 5
+    assistant_jobs_window_seconds: int = 3600
+    assistant_daily_limit: int = 300
+    assistant_jobs_daily_limit: int = 50
+
+    @property
+    def assistant_enabled(self) -> bool:
+        # docker compose passes ANTHROPIC_API_KEY="" when unset, so blank counts as missing.
+        key = self.anthropic_api_key
+        return key is not None and key.get_secret_value().strip() != ""
 
     @property
     def database_url(self) -> str:

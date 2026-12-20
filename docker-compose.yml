@@ -49,6 +49,11 @@ services:
     environment:
       ENVIRONMENT: ${ENVIRONMENT:-production}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-portfolio}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-portfolio}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ASSISTANT_MODEL: ${ASSISTANT_MODEL:-claude-opus-5-5}
+      # The assistant's rate limits and daily spend cap live in process memory, so they assume a
+      # single uvicorn worker; each extra worker multiplies the effective limits.
+      WEB_CONCURRENCY: ${API_WORKERS:-1}
     volumes:
       - uploads:/app/uploads
     depends_on:

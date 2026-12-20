@@ -1,12 +1,12 @@
+import { projectLinks } from '../lib/projectLinks.js';
+
 // One bento card. A screenshot when there is one, otherwise the architecture as a flow.
 // Only an award-winning project gets the featured ring (rotating conic border + halo).
-export default function ProjectCard({ project, group }) {
-  const { name, kind, image, architecture, problem, contribution, stack, award, url, repo } = project;
-  const link = url
-    ? { href: url, text: `Visit ${new URL(url).hostname.replace(/^www\./, '')} ↗` }
-    : repo
-      ? { href: repo, text: 'View the code ↗' }
-      : null;
+// The full case study opens in a dialog rendered by ProjectsSection, outside the tilted card.
+export default function ProjectCard({ project, group, onOpen }) {
+  const { name, kind, image, architecture, problem, contribution, stack, award } = project;
+  // The card shows one outbound link: the live site if there is one, otherwise the code.
+  const link = projectLinks(project)[0];
 
   return (
     <article className={`pj half glass spot rv${award ? ' spin-ring feature' : ''}`}>
@@ -39,12 +39,17 @@ export default function ProjectCard({ project, group }) {
             <li key={s}>{s}</li>
           ))}
         </ul>
-        {link && (
-          <a className="go" href={link.href} target="_blank" rel="noreferrer">
-            {link.text}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        )}
+        <div className="acts">
+          <button type="button" className="btn ghost mini" aria-haspopup="dialog" onClick={(e) => onOpen(project, e.currentTarget)}>
+            Read case study<span className="sr-only">: {name}</span>
+          </button>
+          {link && (
+            <a className="go" href={link.href} target="_blank" rel="noreferrer">
+              {link.text}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );

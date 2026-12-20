@@ -8,7 +8,7 @@ const subscribe = (onChange) => {
   return () => mql.removeEventListener('change', onChange);
 };
 
-// Live-updating reduced-motion preference, for animations CSS/GSAP can't gate (e.g. SVG SMIL).
+// Live-updating reduced-motion preference, for animations CSS media queries can't gate (e.g. SVG SMIL).
 export function usePrefersReducedMotion() {
   return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches);
 }

@@ -1,0 +1,438 @@
+{
+  "profile": {
+    "name": "Omkar Abhang",
+    "title": "Software Engineer (Full-Stack)",
+    "roles": [
+      "Software Engineer (Backend)",
+      "Backend Engineer",
+      "Full Stack Developer"
+    ],
+    "location": "Pune, India",
+    "availability": "Open to opportunities for backend, full-stack and software roles",
+    "highlight": {
+      "text": "Ginti.ai won the Best In-house Product Development Award, 2025–26",
+      "href": "#recognition"
+    },
+    "greeting": "I'm Omkar Abhang, a backend and full-stack software engineer in Pune.",
+    "headline": "I build the systems behind the insights.",
+    "headlineLines": [
+      "I build the systems",
+      "behind the insights."
+    ],
+    "intro": "1.5+ years building production REST APIs, microservices and event-driven data pipelines with Python/FastAPI and Java/Spring Boot.",
+    "introEmphasis": [
+      "1.5+ years",
+      "Python/FastAPI",
+      "Java/Spring Boot"
+    ],
+    "about": [
+      "I am a backend and data engineer. I design REST APIs and microservices, and the event-driven pipelines that feed them: MQTT and RabbitMQ ingestion, time-series storage, and the SQL tuning that keeps analytics fast across millions of records.",
+      "Today I work on an enterprise analytics platform for retail organisations, building its APIs, data pipelines, report scheduling and deployment tooling. I care about secure APIs (JWT, OAuth2), clear service boundaries and calm, repeatable releases with Docker and CI/CD.",
+      "Frontend is part of the toolkit too: I started out as a React developer and still build React interfaces when a project needs them."
+    ],
+    "portrait": {
+      "src": "/images/omkar-portrait.webp",
+      "width": 880,
+      "height": 1100,
+      "alt": "Omkar Abhang, smiling, in a dark suit and white shirt"
+    },
+    "glance": [
+      {
+        "label": "Based in",
+        "value": "Pune, India"
+      },
+      {
+        "label": "Now",
+        "value": "SDE, Full Stack @ IESG Labs"
+      },
+      {
+        "label": "Focus",
+        "value": "APIs, data pipelines, IoT"
+      },
+      {
+        "label": "Education",
+        "value": "MCA"
+      }
+    ],
+    "links": {
+      "email": "omkarabhang36@gmail.com",
+      "github": "https://github.com/Omkar-Abhang",
+      "linkedin": "https://www.linkedin.com/in/omkar-abhang"
+    },
+    "resume": {
+      "primary": {
+        "label": "Resume (Python / backend)",
+        "href": "/resume/omkar-abhang-python.pdf"
+      },
+      "secondary": {
+        "label": "Resume (Java / Spring Boot)",
+        "href": "/resume/omkar-abhang-java.pdf"
+      }
+    }
+  },
+  "impact": [
+    {
+      "value": 50,
+      "suffix": "+",
+      "label": "retail organisations",
+      "detail": "use the analytics platform I build APIs, pipelines and reporting for."
+    },
+    {
+      "value": 700,
+      "suffix": "+",
+      "label": "sites",
+      "detail": "streaming operational data into those pipelines."
+    },
+    {
+      "value": 70,
+      "prefix": "~",
+      "suffix": "%",
+      "label": "faster analytical queries",
+      "detail": "through SQL rewrites, indexing and storage-layout changes across PostgreSQL, MySQL and InfluxDB."
+    },
+    {
+      "value": 80,
+      "prefix": "~",
+      "suffix": "%",
+      "label": "less manual reporting effort",
+      "detail": "after I architected a configurable scheduling and orchestration system for automated analytics reports."
+    }
+  ],
+  "projectGroups": [
+    {
+      "id": "professional",
+      "label": "Professional",
+      "projects": [
+        {
+          "name": "Ginti.ai",
+          "kind": "IoT data & analytics platform",
+          "url": "https://www.ginti.ai",
+          "image": {
+            "src": "/images/projects/ginti.webp",
+            "width": 1200,
+            "height": 750,
+            "alt": "Ginti.ai homepage: \"The Future of Footfall Analysis\""
+          },
+          "problem": "Footfall data arrives from many OEM counting devices, each with its own format, and has to become one consistent, queryable analytics stream.",
+          "contribution": [
+            "Built Python ingestion pipelines on MQTT and RabbitMQ that ingest and process millions of footfall records.",
+            "Designed FastAPI REST APIs over PostgreSQL and InfluxDB for high-volume storage, retrieval and analytics.",
+            "Built normalisation workflows for footfall, gender and visitor-group analytics, wired into real-time monitoring dashboards."
+          ],
+          "architecture": [
+            "OEM devices",
+            "MQTT",
+            "RabbitMQ",
+            "Python workers",
+            "PostgreSQL + InfluxDB",
+            "FastAPI",
+            "Dashboards"
+          ],
+          "stack": [
+            "Python",
+            "FastAPI",
+            "MQTT",
+            "RabbitMQ",
+            "PostgreSQL",
+            "InfluxDB",
+            "Docker"
+          ],
+          "outcomes": [
+            "Millions of footfall records ingested from multiple device vendors"
+          ],
+          "featured": true,
+          "award": "Best In-house Product Development Award, 2025–26"
+        },
+        {
+          "name": "Vidyutt.io",
+          "kind": "Industrial IoT & smart energy management",
+          "url": "https://www.vidyutt.io",
+          "image": {
+            "src": "/images/projects/vidyutt.webp",
+            "width": 1200,
+            "height": 750,
+            "alt": "Vidyutt.io homepage: \"Smart Energy & Asset Management for Multi-Location Businesses\""
+          },
+          "problem": "Industrial sites run a mix of modern devices and legacy systems that speak different protocols, which makes unified telemetry and energy management hard.",
+          "contribution": [
+            "Developed backend services integrating heterogeneous industrial devices and legacy systems over MQTT, BACnet, Modbus and TCP/IP.",
+            "Designed FastAPI REST APIs for device communication, configuration, telemetry processing and energy-management workflows."
+          ],
+          "architecture": [
+            "Field devices",
+            "MQTT, BACnet, Modbus, TCP/IP",
+            "Protocol services",
+            "FastAPI",
+            "PostgreSQL"
+          ],
+          "stack": [
+            "Python",
+            "FastAPI",
+            "MQTT",
+            "BACnet",
+            "Modbus",
+            "TCP/IP",
+            "PostgreSQL"
+          ],
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "personal",
+      "label": "Personal",
+      "projects": [
+        {
+          "name": "RetailIQ",
+          "kind": "AI-powered footfall forecasting",
+          "problem": "Business users want to know expected footfall, but forecasts locked in notebooks and charts are hard for them to query.",
+          "contribution": [
+            "Built a forecasting pipeline applying linear regression to historical IoT sensor data, with data-cleaning and feature-extraction workflows for time-series training.",
+            "Exposed forecasts through FastAPI endpoints, with the OpenAI API and a custom MCP server so users can ask about predicted footfall in natural language."
+          ],
+          "architecture": [
+            "Sensor history",
+            "Pandas cleaning",
+            "scikit-learn model",
+            "FastAPI",
+            "MCP server + OpenAI",
+            "Natural-language queries"
+          ],
+          "stack": [
+            "Python",
+            "Pandas",
+            "NumPy",
+            "scikit-learn",
+            "FastAPI",
+            "OpenAI API",
+            "MCP"
+          ],
+          "outcomes": []
+        },
+        {
+          "name": "Smart Order Management System",
+          "kind": "Full-stack Java application",
+          "repo": "https://github.com/Omkar-Abhang/Smart-Order-Management-System_Major",
+          "problem": "Small stores handle browsing, ordering, tracking and inventory by hand; this digitises the whole flow for customers and store owners.",
+          "contribution": [
+            "Built separate customer and admin/store-owner interfaces covering product browsing, order placement, order tracking and inventory management.",
+            "Designed the Java backend with a layered Controller → Service → Repository architecture for maintainability and easy feature expansion.",
+            "Developed RESTful APIs covering the complete order workflow, from request validation to persistence and response."
+          ],
+          "architecture": [
+            "React (customer + admin)",
+            "REST API",
+            "Controller",
+            "Service",
+            "Repository",
+            "SQL database"
+          ],
+          "stack": [
+            "Java",
+            "Spring Boot",
+            "REST APIs",
+            "React.js",
+            "SQL"
+          ],
+          "outcomes": []
+        }
+      ]
+    }
+  ],
+  "githubProfile": "https://github.com/Omkar-Abhang?tab=repositories",
+  "experience": [
+    {
+      "role": "Software Development Engineer, Full Stack",
+      "company": "IESG Labs Pvt Ltd",
+      "location": "Pune",
+      "period": "May 2025 – Present",
+      "context": "An enterprise analytics platform giving retail organisations financial and operational BI.",
+      "showResults": true,
+      "visibleHighlights": 3,
+      "highlights": [
+        "Designed and delivered production REST APIs and microservices in Python/FastAPI (Pydantic, SQLAlchemy) and Java/Spring Boot, powering real-time retail analytics over millions of records across multi-year datasets.",
+        "Built event-driven data pipelines on RabbitMQ and MQTT for high-throughput IoT ingestion, with a fault-tolerant, horizontally scalable design reaching 99.9% data consistency.",
+        "Architected a configurable scheduling and orchestration system that automates analytics reporting and improved delivery SLAs.",
+        "Tuned analytical workloads by rewriting SQL, adding indexes and changing storage layouts across PostgreSQL, MySQL and InfluxDB.",
+        "Secured REST APIs with JWT and OAuth2, including Supabase Auth and a GitHub App integration for permissioned service access.",
+        "Established CI/CD with Docker and Portainer for automated, low-downtime rollouts, and added Grafana monitoring and alerting that cut production incidents by 50%."
+      ],
+      "tags": [
+        "FastAPI",
+        "Spring Boot",
+        "RabbitMQ",
+        "MQTT",
+        "PostgreSQL",
+        "InfluxDB",
+        "Redis",
+        "Docker",
+        "Grafana"
+      ]
+    },
+    {
+      "role": "ReactJS Developer Intern",
+      "company": "Celebal Technologies",
+      "location": "Pune",
+      "period": "Aug 2024 – Feb 2025",
+      "visibleHighlights": 2,
+      "highlights": [
+        "Built a full-stack dam door control application with live monitoring and control workflows using React.js and REST APIs.",
+        "Delivered digital signage interfaces for retail and fuel-station brands using React.js, Tailwind CSS and Ant Design."
+      ],
+      "tags": [
+        "React.js",
+        "Tailwind CSS",
+        "Ant Design",
+        "REST APIs"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Backend & APIs",
+      "primary": true,
+      "items": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "SQLAlchemy",
+        "Java",
+        "Spring Boot",
+        "Hibernate",
+        "REST API design",
+        "Microservices",
+        "Async I/O",
+        "System design"
+      ]
+    },
+    {
+      "group": "Messaging & pipelines",
+      "primary": true,
+      "items": [
+        "RabbitMQ",
+        "MQTT (EMQX)",
+        "Event-driven architecture",
+        "ETL / ELT",
+        "Apache Kafka (familiar)"
+      ]
+    },
+    {
+      "group": "Databases",
+      "primary": true,
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "InfluxDB",
+        "MongoDB",
+        "Redis",
+        "pgvector",
+        "Schema design",
+        "Indexing & query optimisation"
+      ]
+    },
+    {
+      "group": "Cloud & DevOps",
+      "primary": true,
+      "items": [
+        "Docker",
+        "GitHub Actions",
+        "CI/CD",
+        "AWS (EC2, S3, RDS)",
+        "Portainer",
+        "Grafana",
+        "Linux",
+        "Bash"
+      ]
+    },
+    {
+      "group": "Security & caching",
+      "items": [
+        "JWT",
+        "OAuth2",
+        "Supabase Auth",
+        "GitHub App integration",
+        "Redis"
+      ]
+    },
+    {
+      "group": "IoT",
+      "items": [
+        "MQTT",
+        "BACnet",
+        "Modbus",
+        "TCP/IP",
+        "Time-series pipelines"
+      ]
+    },
+    {
+      "group": "ML & AI",
+      "items": [
+        "NumPy",
+        "Pandas",
+        "scikit-learn",
+        "OpenAI API",
+        "MCP"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "React.js",
+        "JavaScript",
+        "Tailwind CSS",
+        "Ant Design"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Computer Applications",
+      "short": "MCA",
+      "school": "Ajeenkya DY Patil University",
+      "location": "Pune",
+      "period": "2023 – 2025",
+      "cgpa": "9.23"
+    },
+    {
+      "degree": "Bachelor of Computer Applications",
+      "short": "BCA",
+      "school": "Savitribai Phule Pune University",
+      "location": "Pune",
+      "period": "2020 – 2023",
+      "cgpa": "8.52"
+    }
+  ],
+  "achievements": [
+    {
+      "type": "award",
+      "title": "Best In-house Product Development Award",
+      "issuer": "IESG Labs, 2025–26",
+      "detail": "Won by Ginti.ai in my first year, for product architecture, delivery and engineering quality."
+    },
+    {
+      "type": "certificate",
+      "title": "Machine Learning A–Z",
+      "issuer": "Udemy, 2026",
+      "detail": "ML, DL and AI with AWS, Python and R"
+    },
+    {
+      "type": "certificate",
+      "title": "Java Full Stack Development",
+      "issuer": "Besant Technologies",
+      "detail": "Full-stack Java certification"
+    }
+  ],
+  "recognition": {
+    "title": "Best In-house Product Development Award",
+    "product": "Ginti.ai",
+    "year": "2025–26",
+    "summary": "Ginti.ai, the footfall analytics platform I build ingestion pipelines and APIs for, was named the best in-house designed product of 2025–26.",
+    "image": {
+      "src": "/images/award-ginti-1600.webp",
+      "srcSet": "/images/award-ginti-900.webp 900w, /images/award-ginti-1600.webp 1600w",
+      "width": 1600,
+      "height": 1068,
+      "alt": "Omkar receiving the Best In-house Product Development Award for Ginti.ai on stage with the team, in front of a screen reading \"Best in-house designed product in 2025-26\"."
+    }
+  }
+}

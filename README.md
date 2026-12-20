@@ -10,10 +10,10 @@ deployed as one Docker Compose stack.
 
 | Part | Tech |
 |---|---|
-| `apps/web` | React + Vite + Tailwind (later: React Three Fiber, GSAP) |
+| `apps/web` | React + Vite + Tailwind |
 | `apps/admin` | React + Vite + Tailwind, served on `admin.` subdomain |
 | `services/api` | FastAPI, SQLAlchemy 2 (async, psycopg 3), Alembic, Postgres |
-| `packages/ui` | Shared design tokens (Tailwind v4 theme + JS values) |
+| `packages/ui` | Shared design tokens (Tailwind v4 theme) |
 | `infra` | Caddy (automatic HTTPS, routing), nginx config for the SPAs, scripts |
 
 ## Layout
@@ -25,7 +25,7 @@ apps/
 services/
   api/            FastAPI (app/{core,routers,models,schemas,services}, alembic/, tests/)
 packages/
-  ui/             theme.css + tokens.js
+  ui/             theme.css
 infra/
   Caddyfile       site → web, admin.site → admin, both /api/* → api
   nginx/          SPA server config used by the web/admin images

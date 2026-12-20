@@ -1,4 +1,5 @@
 import AboutSection from './components/AboutSection.jsx';
+import AssistantLauncher from './components/assistant/AssistantLauncher.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import CursorGlow from './components/CursorGlow.jsx';
 import Dock from './components/Dock.jsx';
@@ -46,6 +47,7 @@ export default function App() {
       </main>
       <Footer />
       <Dock reduce={reduce} />
+      <AssistantLauncher />
     </>
   );
 }

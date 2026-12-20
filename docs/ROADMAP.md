@@ -8,8 +8,8 @@ The site goes live at Phase 2; every phase after that improves a running site.
 | 1. API + data | Content model, Alembic migrations, seed script, public snapshot endpoint, contact endpoint | |
 | 2. Public site (2D) | All sections read from the published snapshot; responsive; SEO. **Launch v1, retire the old site** | |
 | 3. Control panel | Auth (argon2 + JWT cookie + rate limit, optional TOTP), CRUD, uploads, inbox, publish/rollback | |
-| 4. Motion + hero | GSAP reveals, lightweight R3F network (instanced, ~150 nodes, pauses off-screen) | |
-| 5. Architecture Lab | 3D lab driven by a live SSE telemetry stream from FastAPI (stretch: real Mosquitto container) | |
+| 4. Motion + hero | Lightweight CSS/SVG reveals and hero motion (no WebGL) | |
+| 5. Architecture Lab | Interactive lab driven by a live SSE telemetry stream from FastAPI (stretch: real Mosquitto container) | |
 | 6. Extras | Cookie-free analytics, "this site is a system" panel, `curl` resume, case studies, blog | |
 
 ## Phase 0 checklist
@@ -37,5 +37,5 @@ Admin edits → Postgres (draft tables) → [Publish] → versioned JSON snapsho
 ## Rules
 
 - Never show client architecture, names or real data; the Architecture Lab uses simulated telemetry.
-- Performance budget: one heavy WebGL scene (the lab); the hero stays light.
-- Accessibility: respect `prefers-reduced-motion`; every 3D/animated view has a static fallback.
+- Performance budget: no WebGL; the hero and the lab stay light.
+- Accessibility: respect `prefers-reduced-motion`; every animated view has a static fallback.
