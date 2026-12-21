@@ -4,11 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/export-resume.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/export-resume.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "knowledge:export": "node scripts/export-knowledge.mjs"
+    "knowledge:export": "node scripts/export-knowledge.mjs",
+    "resume:export": "node scripts/export-resume.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

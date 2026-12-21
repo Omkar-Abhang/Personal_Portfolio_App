@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { projectGroups } from '../content/projects.js';
 import CaseStudyDialog from './CaseStudyDialog.jsx';
 import ProjectCard from './ProjectCard.jsx';
@@ -11,7 +11,29 @@ export default function ProjectsSection() {
     trigger.current = el;
     setOpen({ project, group });
   };
-  // Not every browser restores focus when a dialog closes, so return it to the card's button.
+  // Other parts of the page (command palette, skill map) open a case study with
+  // `open-case` and detail.name = the project's name as in content/projects.js. When
+  // detail.returnTo is an element, focus returns there on close and the page stays put;
+  // otherwise the card's button is scrolled into view and becomes the target, as if clicked.
+  useEffect(() => {
+    const onOpenCase = (e) => {
+      const name = e.detail?.name;
+      const group = projectGroups.find((g) => g.projects.some((p) => p.name === name));
+      if (!group) return;
+      let target = e.detail.returnTo instanceof HTMLElement ? e.detail.returnTo : null;
+      if (!target) {
+        // Instant, not smooth: the dialog locks page scrolling as soon as it opens.
+        target = [...document.querySelectorAll('[data-case]')].find((b) => b.dataset.case === name) ?? null;
+        target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+      trigger.current = target;
+      setOpen({ project: group.projects.find((p) => p.name === name), group: group.label });
+    };
+    window.addEventListener('open-case', onOpenCase);
+    return () => window.removeEventListener('open-case', onOpenCase);
+  }, []);
+
+  // Not every browser restores focus when a dialog closes, so return it to the button that opened it.
   const closeCase = () => {
     setOpen(null);
     trigger.current?.focus();

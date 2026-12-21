@@ -12,6 +12,8 @@ __pycache__/
 dist/
 build/
 *.tsbuildinfo
+# regenerated from src/content by apps/web/scripts/export-resume.mjs (predev/prebuild)
+apps/web/public/resume.json
 
 # env & secrets
 .env

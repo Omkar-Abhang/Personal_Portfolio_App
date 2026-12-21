@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
-    allowedHosts: ['populace-tasty-annotate.ngrok-free.dev'],
+    allowedHosts: ['populace-tasty-annotate.ngrok-free.dev','192.168.43.22'],
     proxy: {
       '/api': { target: process.env.VITE_API_PROXY ?? 'http://localhost:8000', changeOrigin: true },
     },

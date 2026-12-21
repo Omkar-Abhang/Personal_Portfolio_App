@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { profile } from '../../content/profile.js';
 
 // The panel (chat, form, API client) is a separate chunk, fetched on first open or when the
@@ -51,15 +51,25 @@ export default function AssistantLauncher() {
     launcherRef.current?.focus();
   }, []);
 
+  // Stays mounted after the first open so the conversation and form survive closing.
+  const show = useCallback(() => {
+    setMounted(true);
+    setOpen(true);
+  }, []);
+
   const toggle = () => {
     if (open) {
       close();
       return;
     }
-    // Stays mounted after the first open so the conversation and form survive closing.
-    setMounted(true);
-    setOpen(true);
+    show();
   };
+
+  // The command palette opens the assistant with an `open-assistant` window event.
+  useEffect(() => {
+    window.addEventListener('open-assistant', show);
+    return () => window.removeEventListener('open-assistant', show);
+  }, [show]);
 
   return (
     <>

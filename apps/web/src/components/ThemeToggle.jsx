@@ -1,31 +1,29 @@
 import { useEffect, useState } from 'react';
-
-const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)');
-const currentTheme = () =>
-  document.documentElement.dataset.theme || (systemDark().matches ? 'dark' : 'light');
+import { applyTheme, currentTheme, systemDark } from '../lib/theme.js';
 
 // Light/dark switch. With no saved choice the site follows the system theme; a click saves
 // the choice, which the inline script in index.html restores before first paint.
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(currentTheme);
 
-  // Keep the icon right when the system theme changes and no choice has been saved.
+  // Keep the icon right when the system theme changes and no choice has been saved, and when
+  // the theme is switched elsewhere (the command palette).
   useEffect(() => {
     const mq = systemDark();
     const onChange = () => setTheme(currentTheme());
     mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    window.addEventListener('themechange', onChange);
+    return () => {
+      mq.removeEventListener('change', onChange);
+      window.removeEventListener('themechange', onChange);
+    };
   }, []);
 
   const next = theme === 'dark' ? 'light' : 'dark';
-  const toggle = () => {
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Storage blocked (private mode): the choice lasts for this visit only.
-    }
-    setTheme(next);
+  // The new theme is revealed from the button's center.
+  const toggle = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    applyTheme(next, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   };
 
   return (

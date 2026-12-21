@@ -5,6 +5,7 @@
 @import "@portfolio/ui/theme.css";
 @import "./styles/glass.css";
 @import "./styles/assistant.css";
+@import "./styles/palette.css";
 
 @layer base {
   html {

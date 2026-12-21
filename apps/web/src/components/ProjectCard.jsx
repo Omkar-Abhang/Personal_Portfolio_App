@@ -40,7 +40,7 @@ export default function ProjectCard({ project, group, onOpen }) {
           ))}
         </ul>
         <div className="acts">
-          <button type="button" className="btn ghost mini" aria-haspopup="dialog" onClick={(e) => onOpen(project, e.currentTarget)}>
+          <button type="button" className="btn ghost mini" aria-haspopup="dialog" data-case={name} onClick={(e) => onOpen(project, e.currentTarget)}>
             Read case study<span className="sr-only">: {name}</span>
           </button>
           {link && (

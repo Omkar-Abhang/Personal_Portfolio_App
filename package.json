@@ -7,7 +7,7 @@
     "packages/ui"
   ],
   "scripts": {
-    "dev:web": "npm run dev -w apps/web",
+    "dev:web": "npm run dev -w apps/web --",
     "dev:admin": "npm run dev -w apps/admin",
     "dev:stack": "docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build db api",
     "build": "npm run build --workspaces --if-present",
