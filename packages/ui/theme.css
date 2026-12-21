@@ -1,0 +1,37 @@
+/*
+ * Shared Tailwind v4 theme. Import after "tailwindcss" in each app:
+ *   @import "tailwindcss";
+ *   @import "@portfolio/ui/theme.css";
+ */
+@theme {
+  --color-bg: #0b0d12;
+  --color-surface: #141821;
+  --color-border: #232a36;
+  --color-text: #e6e9ef;
+  --color-muted: #8b93a4;
+  --color-accent: #4fd1c5;
+  --color-accent-2: #7c8cff;
+  --color-danger: #f87171;
+  --color-success: #34d399;
+
+  /* Portfolio palette (hybrid dark/light editorial). Brand colors are for fills, graphics
+     and large text; the *-ink variants pass WCAG AA (≥4.5:1) as small text on light surfaces. */
+  --color-ink: #101827;
+  --color-ink-2: #17243a;
+  --color-paper: #f7f8fa;
+  --color-white: #ffffff;
+  --color-blue: #3978f6;
+  --color-violet: #7c6cf2;
+  --color-cyan: #39c5d8;
+  --color-blue-ink: #2563eb;
+  --color-violet-ink: #5b4bd6;
+  --color-cyan-ink: #0e7490;
+  --color-line: #e4e7ec;
+  --color-line-dark: #24324a;
+  --color-slate: #4b5565;
+  --color-slate-dark: #9aa4b6;
+
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}

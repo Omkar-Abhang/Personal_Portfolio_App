@@ -1,0 +1,43 @@
+# Routes the whole stack. Caddy provisions HTTPS automatically for real domains.
+#   SITE_ADDRESS   e.g. example.com          (local: http://localhost)
+#   ADMIN_ADDRESS  e.g. admin.example.com    (local: http://admin.localhost)
+# Both hosts send /api/* to FastAPI, so the frontends never need CORS.
+(common) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	# The assistant's SSE stream must not be compressed (encoders buffer, which stalls tokens),
+	# and flush_interval -1 forwards each event immediately. That's why `encode` is set per handle
+	# below instead of once for the whole site. Caddy sorts these handles by path specificity, so
+	# this exact path wins over /api/* regardless; it's listed first so the file reads the same way.
+	handle /api/assistant/chat {
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+	handle /api/* {
+		encode zstd gzip
+		reverse_proxy api:8000
+	}
+}
+
+{$SITE_ADDRESS:http://localhost} {
+	import common
+	handle {
+		encode zstd gzip
+		reverse_proxy web:80
+	}
+}
+
+{$ADMIN_ADDRESS:http://admin.localhost} {
+	import common
+	header X-Frame-Options "DENY"
+	header X-Robots-Tag "noindex, nofollow"
+	handle {
+		encode zstd gzip
+		reverse_proxy admin:80
+	}
+}

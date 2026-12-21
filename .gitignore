@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+package-lock.json
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# build output
+dist/
+build/
+*.tsbuildinfo
+# regenerated from src/content by apps/web/scripts/export-resume.mjs (predev/prebuild)
+apps/web/public/resume.json
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# local data
+uploads/
+*.log
+.DS_Store
+
+# editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+backups/
+
+# large local-only assets (raw camera photo, not used by the site)
+/apps/AVP_4037.JPG
+
+# Claude skills are installed globally, not vendored in the repo
+.claude/skills/
+skills-lock.json
